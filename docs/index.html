@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Einnahmen und Ausgaben</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1450c8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="stylesheet" href="app.css"></head><body>
+<header><div class="in"><h1>Einnahmen und Ausgaben</h1><button id="chip" hidden></button><nav aria-label="Bereiche">
+<a href="#uebersicht"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Übersicht</a>
+<a href="#einnahmen"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>Einnahmen</a>
+<a href="#ausgaben"><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Ausgaben</a>
+<a href="#urssaf"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Urssaf</a>
+<a href="#daten"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6"/></svg>Daten</a></nav></div></header>
+<main class="in">
+<section id="uebersicht"><div id="start" class="start" hidden><h2>Womit möchtest du anfangen?</h2><p>Hier sind noch keine Daten. Hast du die App schon auf einem anderen Gerät, dann verbinde dasselbe Google-Konto.</p><div class="row"><button class="p" data-a="drive">Mit Google Drive verbinden</button><button data-a="backup">Startdatei oder Sicherung einlesen</button><a class="btn" style="text-decoration:none" href="#daten">Etsy-CSV einlesen</a></div></div><div id="full"><div class="head"><h2 id="find"></h2><div class="seg" id="per" role="group" aria-label="Zeitraum"></div></div>
+<div class="stats" id="stats"></div><div id="warn"></div>
+<div class="two"><div class="wide"><h3>Gewinn je Monat</h3><p class="mut s">Nach Etsy-Abzügen, laufenden Kosten und Abgaben</p><svg class="ch" id="c1" role="img" aria-label="Säulen: Gewinn je Monat, Werte in der Tabelle unten"></svg></div>
+<div><h3>Seit dem Start zusammengerechnet</h3><p class="mut s" id="c2t"></p><svg class="ch" id="c2" role="img" aria-label="Linie: Gewinn seit Juli 2025 aufaddiert"></svg></div>
+<div><h3 id="wt"></h3><p class="mut s">Wohin das Geld geht</p><div id="where"></div></div></div>
+<details id="mt"><summary>Alle Monate als Tabelle</summary><div class="scroll"><table><thead><tr><th class="l name">Monat<th>Verkäufe<th>Einnahmen<th>Etsy-Abzüge<th>Kosten<th>Abgaben<th>Gewinn<th>Gesamt</thead><tbody id="mtb"></tbody></table></div></details></div></section>
+<section id="einnahmen" hidden><div class="head"><div><h2>Einnahmen</h2><p class="mut" id="esum"></p></div><button class="p" id="addS">Verkauf eintragen</button></div>
+<form id="fS" hidden><h3>Verkauf außerhalb von Etsy</h3><p class="mut s">Etsy-Verkäufe kommen über den Import. Hier trägst du zum Beispiel Gumroad ein.</p><div class="g"><label>Datum<input id="sD" type="date" required></label><label>Quelle<select id="sQ"><option>Gumroad<option>Direkt<option>Andere</select></label><label>Produkt<select id="sP"><option>SolidCutlist<option>The Goat Chalet<option>The Chicken Castle<option>The Corner Shelf</select></label><label>Preis in €<input id="sG" inputmode="decimal" required placeholder="29,00"></label><label>Gebühr in €<input id="sF" inputmode="decimal" placeholder="0,00"></label></div><div class="row"><button class="p">Speichern</button><button type="button" class="x" data-close="fS">Abbrechen</button><span class="n" id="sE" role="alert"></span></div></form>
+<div class="tools"><input id="eq" type="search" placeholder="Bestellnummer oder Produkt suchen" aria-label="Suchen"><select id="ey" aria-label="Jahr"></select></div>
+<table class="stack"><thead><tr><th class="l">Datum<th class="l">Produkt<th class="l">Quelle<th>Einnahme<th>Abzüge<th>Bleibt<th></thead><tbody id="eb"></tbody></table><p class="mut s">„Abzüge“ sind die Kosten, die Etsy der Bestellung zuordnet. Einstellgebühren und einzelne Steuerzeilen ohne Bestellnummer stehen nur in der Übersicht.</p></section>
+<section id="ausgaben" hidden><div class="head"><div><h2>Ausgaben</h2><p class="mut" id="ksum"></p></div><button class="p" id="addK">Ausgabe eintragen</button></div>
+<form id="fK" hidden><h3 id="kT">Neue Ausgabe</h3><div class="g"><label>Wofür<input id="kN" required placeholder="z. B. Hosting"></label><label>Kategorie<input id="kC" list="cats" required><datalist id="cats"></datalist></label><label>Betrag in €<input id="kA" inputmode="decimal" required placeholder="0,00"></label><label>Gilt für<select id="kM"><option value="1">1 Monat<option value="3">3 Monate<option value="12">12 Monate</select></label><label>Ab<input id="kS" type="date" required></label><label>Bis (leer = läuft weiter)<input id="kE" type="date"></label></div><div class="row"><button class="p">Speichern</button><button type="button" class="x" data-close="fK">Abbrechen</button><span class="n" id="kX" role="alert"></span></div></form>
+<h3>Kosten nach Kategorie</h3><p class="mut s">Seit dem Start, auf Monate verteilt</p><div id="kcat" style="margin-bottom:22px"></div>
+<table class="stack"><thead><tr><th class="l">Wofür<th class="l">Kategorie<th>Betrag<th>Im Monat<th class="l z">Zeitraum<th></thead><tbody id="kb"></tbody></table></section>
+<section id="urssaf" hidden><h2>Urssaf und Indy</h2><p class="mut" id="asum"></p>
+<div class="two" style="margin-top:20px"><div class="wide"><h3>Meldung je Quartal</h3><p class="mut s">Trag ein, was du bezahlt hast. Solange das Feld leer ist, schätzt das Dashboard mit 12,4 % (12,3 % für Warenverkauf plus 0,1 % für die Weiterbildung, Sätze 2026). Was du einträgst, verteilt sich auf die drei Monate des Quartals. Die Schätzung ist noch nicht vom Gewinn abgezogen.</p><table class="stack"><thead><tr><th class="l">Quartal<th>Zu melden<th>Schätzung<th>Bezahlt<th>Satz</thead><tbody id="qb"></tbody></table></div>
+<div class="wide"><h3>Auszahlungen für Indy</h3><p class="mut s">Die drei Beträge je Etsy-Auszahlung, so wie im Blatt „Indy“</p><div class="scroll"><table><thead><tr><th class="l name">Auszahlung<th>Betrag<th>Vente<th>Frais divers<th>Autres impôts</thead><tbody id="ib"></tbody></table></div></div></div></section>
+<section id="daten" hidden><h2>Etsy-Abrechnung einlesen</h2><p class="mut">Lade bei Etsy die Monatsabrechnung als CSV herunter und wähle sie hier aus. Mehrere Dateien auf einmal gehen auch.</p>
+<h3 style="margin-top:20px">Welche Monate schon da sind</h3><div class="mon" id="mon"></div>
+<label class="drop" id="drop"><input type="file" id="file" multiple><b>CSV-Datei auswählen</b>oder hierher ziehen</label>
+<div id="prev" aria-live="polite"></div>
+<h3 style="margin-top:34px">Abgleich über Google Drive</h3><p id="dT"></p><div class="row" id="dB"></div>
+<h3 style="margin-top:34px">Sicherungsdatei</h3><p>Ohne Drive liegen deine Daten nur in diesem Browser. Löschst du die Browserdaten, sind sie weg. Eine Sicherungsdatei schützt davor.</p><div class="row"><button data-a="save">Sicherung speichern</button><button data-a="backup">Sicherung einlesen</button><input type="file" id="bfile" hidden></div>
+<p class="mut s" style="margin-top:34px">Version c13a84e9</p></section>
+</main><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script></body></html>
