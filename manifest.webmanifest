@@ -1,2 +1,2 @@
-{"id":"./","name":"Einnahmen und Ausgaben","short_name":"Einnahmen","lang":"de","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#1450c8","theme_color":"#1450c8",
-"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{"id":"./","name":"Einnahmen und Ausgaben","short_name":"Einnahmen","lang":"de","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#173b2a","theme_color":"#1450c8",
+"icons":[{"src":"icons/haus-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/haus-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/haus-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
