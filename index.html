@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Einnahmen und Ausgaben</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1450c8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data:; connect-src 'self' https://www.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/haus-192.png"><link rel="apple-touch-icon" href="icons/haus-180.png"><link rel="stylesheet" href="app.css"></head><body>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/haus-192.png"><link rel="apple-touch-icon" href="icons/haus-180.png"><script src="theme.js"></script><link rel="stylesheet" href="app.css"></head><body>
 <header><div class="in"><h1>Einnahmen und Ausgaben</h1><button id="chip" hidden></button><nav aria-label="Bereiche">
 <a href="#uebersicht"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Übersicht</a>
 <a href="#einnahmen"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>Einnahmen</a>
@@ -33,6 +33,7 @@
 <div id="prev" aria-live="polite"></div>
 <h3 style="margin-top:34px">Abgleich über Google Drive</h3><p id="dT"></p><div class="row" id="dB"></div>
 <h3 style="margin-top:34px">Sicherungsdatei</h3><p>Ohne Drive liegen deine Daten nur in diesem Browser. Löschst du die Browserdaten, sind sie weg. Eine Sicherungsdatei schützt davor.</p><div class="row"><button data-a="save">Sicherung speichern</button><button data-a="backup">Sicherung einlesen</button><input type="file" id="bfile" hidden></div>
+<h3 style="margin-top:34px">Ansicht</h3><p>Automatisch richtet sich nach der Einstellung deines Geräts.</p><div class="seg" id="look" role="group" aria-label="Ansicht"></div>
 <p class="mut s" style="margin-top:34px">Version __VERSION__</p></section>
 </main><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
 <script type="module" src="app.js"></script></body></html>
